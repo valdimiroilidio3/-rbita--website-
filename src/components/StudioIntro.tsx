@@ -11,7 +11,7 @@ const WHAT_WE_BUILD = [
 
 export function StudioIntro() {
   return (
-    <section className="py-20 sm:py-28 border-b border-white/10 bg-[#050505]">
+    <section id="estudio" className="py-20 sm:py-28 border-b border-white/10 bg-[#050505]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Editorial Column */}

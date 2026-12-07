@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 
 const NAV_LINKS = [
-  { label: 'Portefólio', href: '#portfolio' },
+  { label: 'Estúdio', href: '#estudio' },
   { label: 'Serviços', href: '#servicos' },
+  { label: 'Portefólio', href: '#portfolio' },
   { label: 'Processo', href: '#processo' },
   { label: 'Pacotes', href: '#pacotes' },
   { label: 'FAQ', href: '#faq' },
@@ -33,49 +34,40 @@ export function Navbar() {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-[#050505]/85 backdrop-blur-xl border-b border-white/10 py-3.5'
-          : 'bg-transparent py-5'
+          : 'bg-transparent border-b border-white/[0.06] py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-        {/* Brand */}
+        {/* Wordmark aligned left */}
         <a
           href="#"
-          className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9FF00] rounded-md"
+          className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9FF00] rounded-sm"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#B9FF00] transition-transform duration-300 group-hover:scale-125" />
           <span className="font-display font-bold tracking-tight text-lg text-[#F5F5F5]">
             ORBITA<sup className="text-[10px] text-[#B9FF00] ml-0.5">®</sup>
           </span>
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md">
+        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="px-3.5 py-1.5 text-xs font-medium text-[#F5F5F5]/75 hover:text-[#F5F5F5] hover:bg-white/[0.06] rounded-full transition-colors"
+              className="text-xs font-medium tracking-wide text-[#F5F5F5]/70 hover:text-[#F5F5F5] transition-colors focus:outline-none focus-visible:text-[#B9FF00]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs text-[#F5F5F5]/70">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B9FF00] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B9FF00]" />
-            </span>
-            <span>Disponível</span>
-          </div>
-
+        {/* Primary CTA */}
+        <div className="hidden md:flex items-center">
           <a
             href="#contacto"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#B9FF00] text-[#050505] text-xs font-semibold tracking-tight hover:bg-[#c8ff33] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm border border-[#B9FF00]/60 bg-[#B9FF00]/[0.06] text-[#B9FF00] text-xs font-mono uppercase tracking-wider hover:bg-[#B9FF00] hover:text-[#050505] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9FF00]"
           >
-            Agendar chamada
+            Iniciar projeto
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -86,7 +78,7 @@ export function Navbar() {
           aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden p-2 rounded-full border border-white/15 bg-white/[0.04] text-[#F5F5F5] hover:border-[#B9FF00]/60 transition-colors"
+          className="md:hidden p-2 rounded-sm border border-white/15 bg-white/[0.04] text-[#F5F5F5] hover:border-[#B9FF00]/60 transition-colors"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -102,13 +94,13 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
             className="md:hidden absolute top-full inset-x-0 bg-[#050505]/95 backdrop-blur-2xl border-b border-white/10 px-5 py-6"
           >
-            <nav className="flex flex-col gap-2">
+            <nav aria-label="Navegação mobile" className="flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-3 px-4 rounded-xl text-base font-display font-medium text-[#F5F5F5]/85 hover:text-[#F5F5F5] hover:bg-white/[0.05] transition-colors"
+                  className="py-3 px-3 rounded-sm text-base font-display font-medium text-[#F5F5F5]/85 hover:text-[#F5F5F5] hover:bg-white/[0.05] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -116,9 +108,9 @@ export function Navbar() {
               <a
                 href="#contacto"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#B9FF00] text-[#050505] font-semibold text-sm"
+                className="mt-4 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-sm bg-[#B9FF00] text-[#050505] font-semibold text-sm"
               >
-                Agendar chamada gratuita
+                Iniciar projeto
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </nav>

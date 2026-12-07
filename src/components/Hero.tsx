@@ -1,180 +1,188 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, Sparkles } from 'lucide-react'
-
-const SHOWCASE_CARDS = [
-  {
-    tag: 'SaaS · 2026',
-    title: 'Krono OS',
-    metric: 'Design System + Web App',
-    accent: true,
-  },
-  {
-    tag: 'Clínica · 2025',
-    title: 'Vela Med',
-    metric: 'Marcação & SEO Técnico',
-    accent: false,
-  },
-  {
-    tag: 'AI Desk · 2025',
-    title: 'Pulse Desk',
-    metric: 'Triagem Automática 24/7',
-    accent: false,
-  },
-  {
-    tag: 'E-commerce · 2024',
-    title: 'Mono Studio',
-    metric: 'Direção de Arte Editorial',
-    accent: true,
-  },
-]
-
-const MARQUEE_ITEMS = [
-  'Websites de Alta Conversão',
-  'Aplicações SaaS',
-  'Design Systems',
-  'Dashboards & Produtos AI',
-  'E-commerce Editorial',
-  'SEO Técnico & Performance',
-]
+import { useRef, useState } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, ArrowDown } from 'lucide-react'
 
 export function Hero() {
-  const containerRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  })
+  const sectionRef = useRef<HTMLElement>(null)
+  const isInView = useInView(sectionRef, { amount: 0.15 })
+  const prefersReducedMotion = useReducedMotion()
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
 
-  const cardsY = useTransform(scrollYProgress, [0, 1], [0, -48])
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion || window.innerWidth < 1024) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const nx = (e.clientX - rect.left) / rect.width - 0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({ x: nx * 14, y: ny * 14 })
+  }
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 })
+  }
 
   return (
     <section
-      ref={containerRef}
-      className="relative min-h-[92vh] pt-28 sm:pt-36 pb-16 overflow-hidden flex flex-col justify-between ghost-noise"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative min-h-screen pt-24 sm:pt-28 pb-12 overflow-hidden flex flex-col justify-between bg-[#050505] border-b border-white/10"
     >
-      {/* Ambient GHOST glow */}
+      {/* Restrained atmospheric acid-green & white lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#B9FF00]/[0.07] blur-[140px]"
+        className="pointer-events-none absolute top-1/4 right-[-8%] w-[520px] h-[520px] rounded-full bg-[#B9FF00]/[0.08] blur-[150px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-[-10%] w-[420px] h-[320px] rounded-full bg-white/[0.03] blur-[130px]"
       />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full relative z-10">
-        {/* Top Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono text-[#F5F5F5]/80 mb-8"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#B9FF00]" />
-          <span>ESTÚDIO DE PRODUTO DIGITAL · COIMBRA & REMOTO</span>
-        </motion.div>
-
-        {/* Main Editorial Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="font-display font-bold tracking-tightest text-[#F5F5F5] leading-[0.95] max-w-5xl"
-          style={{ fontSize: 'clamp(2.85rem, 7.2vw, 6.25rem)' }}
-        >
-          Da Ideia ao{' '}
-          <span className="text-[#B9FF00] inline-block">Lançamento.</span>
-        </motion.h1>
-
-        {/* Subheadline + CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16 }}
-          className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
-        >
-          <p className="lg:col-span-6 text-base sm:text-lg text-[#F5F5F5]/70 leading-relaxed max-w-xl">
-            Desenhamos e construímos websites, aplicações web, SaaS e dashboards
-            com direção de arte cinematográfica. Pensados para posicionar a tua
-            marca e converter visitantes em clientes.
-          </p>
-
-          <div className="lg:col-span-6 flex flex-wrap items-center gap-3.5 lg:justify-end">
-            <a
-              href="#contacto"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B9FF00] text-[#050505] font-semibold text-sm tracking-tight hover:bg-[#c8ff33] transition-all hover:scale-[1.02] active:scale-[0.99]"
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full relative z-10 my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-7 relative z-20">
+            {/* Compact Eyebrow */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="flex items-center gap-3 text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#F5F5F5]/65 mb-6"
             >
-              Agendar chamada gratuita
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#portfolio"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-[#F5F5F5] font-medium text-sm hover:border-white/35 hover:bg-white/[0.07] transition-colors"
+              <span className="w-6 h-px bg-[#B9FF00]" />
+              <span>ESTÚDIO DIGITAL / UI/UX / WEB / PERFORMANCE</span>
+            </motion.div>
+
+            {/* Oversized Editorial Headline */}
+            <motion.h1
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="font-display font-bold tracking-tightest text-[#F5F5F5] leading-[0.94] uppercase"
+              style={{ fontSize: 'clamp(2.4rem, 5.8vw, 5.1rem)' }}
             >
-              Ver portefólio
-            </a>
+              DESIGN,
+              <br />
+              TECNOLOGIA E
+              <br />
+              <span className="text-[#B9FF00]">ESTRATÉGIA</span> DIGITAL
+            </motion.h1>
+
+            {/* Supporting Copy */}
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+              className="mt-6 sm:mt-7 text-base sm:text-lg text-[#F5F5F5]/70 leading-relaxed max-w-xl"
+            >
+              Criamos experiências digitais que unem design, tecnologia e
+              estratégia para marcas com ambição.
+            </motion.p>
+
+            {/* Functional CTAs */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4"
+            >
+              <a
+                href="#contacto"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-[#B9FF00] text-[#050505] font-semibold text-sm tracking-tight hover:bg-[#c8ff33] transition-all hover:translate-y-[-1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9FF00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+              >
+                Iniciar um projeto
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#portfolio"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm border border-white/20 bg-white/[0.02] text-[#F5F5F5] font-medium text-sm hover:border-[#B9FF00]/60 hover:text-[#B9FF00] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9FF00]"
+              >
+                Explorar projetos
+              </a>
+            </motion.div>
           </div>
-        </motion.div>
 
-        {/* ATLAS-inspired Floating Showcase Strip */}
-        <motion.div
-          style={{ y: cardsY }}
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          {SHOWCASE_CARDS.map((card, idx) => (
-            <a
-              key={card.title}
-              href="#portfolio"
-              className="group relative rounded-2xl border border-white/10 bg-[#0B0B0B]/90 p-5 overflow-hidden hover:border-[#B9FF00]/50 transition-all duration-300"
+          {/* Right Sculptural Orbital Visual */}
+          <div className="lg:col-span-5 relative flex items-center justify-center">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              style={{
+                transform: prefersReducedMotion
+                  ? undefined
+                  : `translate3d(${tilt.x}px, ${tilt.y}px, 0)`,
+                transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px] aspect-square flex items-center justify-center"
             >
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#F5F5F5]/50 mb-8">
-                <span>{card.tag}</span>
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    card.accent ? 'bg-[#B9FF00]' : 'bg-white/30'
-                  }`}
+              {/* Thin Orbital Trajectory SVG */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 400 400"
+                className={`absolute inset-0 w-full h-full pointer-events-none ${
+                  isInView && !prefersReducedMotion ? 'animate-[spin_42s_linear_infinite]' : ''
+                }`}
+              >
+                <ellipse
+                  cx="200"
+                  cy="200"
+                  rx="185"
+                  ry="74"
+                  transform="rotate(-22 200 200)"
+                  fill="none"
+                  stroke="#B9FF00"
+                  strokeOpacity="0.45"
+                  strokeWidth="1"
                 />
-              </div>
+                <circle cx="362" cy="134" r="3" fill="#B9FF00" />
+              </svg>
 
-              {/* Abstract UI preview frame */}
-              <div className="h-24 rounded-xl border border-white/[0.07] bg-gradient-to-br from-white/[0.05] to-transparent p-3 mb-4 flex flex-col justify-between group-hover:border-[#B9FF00]/25 transition-colors">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/30" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                  <span className="w-8 h-1 rounded-full bg-white/10 ml-auto" />
-                </div>
-                <div className="space-y-1.5">
-                  <div
-                    className={`h-2 rounded-full ${
-                      idx % 2 === 0 ? 'w-3/4 bg-[#B9FF00]/40' : 'w-2/3 bg-white/20'
-                    }`}
-                  />
-                  <div className="h-1.5 w-1/2 rounded-full bg-white/10" />
-                </div>
-              </div>
+              {/* Technical Coordinate Marks */}
+              <span
+                aria-hidden="true"
+                className="hidden sm:block absolute top-6 left-4 text-[10px] font-mono text-[#F5F5F5]/40 tracking-widest"
+              >
+                + 40.2033° N
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden sm:block absolute bottom-8 right-4 text-[10px] font-mono text-[#F5F5F5]/40 tracking-widest"
+              >
+                08.4103° W +
+              </span>
 
-              <div className="flex items-end justify-between">
-                <div>
-                  <h2 className="font-display font-semibold text-base text-[#F5F5F5] group-hover:text-[#B9FF00] transition-colors">
-                    {card.title}
-                  </h2>
-                  <p className="text-xs text-[#F5F5F5]/55 mt-0.5">{card.metric}</p>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-[#F5F5F5]/40 group-hover:text-[#B9FF00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </div>
-            </a>
-          ))}
-        </motion.div>
+              {/* Sculptural Obsidian Monolith */}
+              <img
+                src="/orbital-rock.png"
+                alt="Objeto orbital escultural da ORBITA®"
+                width={480}
+                height={480}
+                loading="eager"
+                decoding="async"
+                className="relative z-10 w-[82%] h-[82%] object-contain mix-blend-lighten select-none pointer-events-none"
+              />
+            </motion.div>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Marquee */}
-      <div className="mt-16 border-y border-white/10 bg-[#080808] py-3.5 overflow-hidden">
-        <div className="animate-marquee flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-[#F5F5F5]/55">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={i} className="flex items-center gap-8 whitespace-nowrap">
-              <span>{item}</span>
-              <span className="text-[#B9FF00]">✦</span>
-            </span>
-          ))}
+      {/* Bottom Technical Bar */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full relative z-10 pt-8 flex items-center justify-between text-[11px] font-mono text-[#F5F5F5]/45">
+        <a
+          href="#estudio"
+          aria-label="Descer para apresentação do estúdio"
+          className="inline-flex items-center gap-2 hover:text-[#B9FF00] transition-colors"
+        >
+          <span className="w-7 h-7 rounded-full border border-white/15 flex items-center justify-center">
+            <ArrowDown className="w-3.5 h-3.5" />
+          </span>
+          <span className="hidden sm:inline">SCROLL PARA EXPLORAR</span>
+        </a>
+
+        <div className="flex items-center gap-4">
+          <span>UI/UX · DESENVOLVIMENTO · PERFORMANCE</span>
+          <span className="text-[#B9FF00]">01 / 05</span>
         </div>
       </div>
     </section>
